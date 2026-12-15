@@ -1,5 +1,24 @@
 # Infrastructure assurance
 
+[Launch Restore Check](https://vivekp088.github.io/apps/assurance/) · [All applications](https://vivekp088.github.io/apps/)
+
+Hash files on this device and compare a restored folder against a baseline.
+
+### Browser workflow
+
+Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+
+Select the original folder and its restored copy. The outer folder names can differ. Compare files only with files. Contents stay in memory during hashing. Paths and digests persist in history. Use Clear workspace to remove history. Excludes empty directories and permissions.
+
+Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+
+The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
+
+Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
+
+---
+
+
 Three independent checks for an endpoint, a restored directory and an AWS network plan. Use the fixtures first. No AWS deployment or account is needed.
 
 ## Storage health · PowerShell 7
