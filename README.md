@@ -1,23 +1,19 @@
 # Infrastructure assurance
 
-[Launch Restore Check](https://vivekp088.github.io/apps/assurance/) · [All applications](https://vivekp088.github.io/apps/)
+[Run Restore Check](https://vivekp088.github.io/apps/assurance/) · [Python verifier](verify.py)
 
-Hash files on this device and compare a restored folder against a baseline.
+A folder can have the right file count while containing the wrong files. This exercise compares relative paths and SHA-256 digests, then separates changed files from missing and unexpected ones.
 
-### Browser workflow
+## Try a recovery drill
 
-Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+1. Open practice data. The two sets have three files each, with only one match. Filter each exception type.
+2. Clear the fictional workspace. Save a JSON backup from [Sample Tracking](https://vivekp088.github.io/apps/samples/). Select it under Original files. Download the trusted baseline and keep it separate.
+3. Select the recovered file with the same name. Repeat with a modified throwaway copy. Export the comparison CSV. Use folder actions when paths are nested.
+4. The browser accepts a JSON manifest from verify.py and can save one for Python. Names are case sensitive. Each picker replaces one side. Use up to 4,000 files, 32 MiB each and 256 MiB total per selection. Clear history when switching exercises. The browser stores paths and hashes locally.
 
-Select the original folder and its restored copy. The outer folder names can differ. Compare files only with files. Contents stay in memory during hashing. Paths and digests persist in history. Use Clear workspace to remove history. Excludes empty directories and permissions.
+A matching baseline only establishes a byte comparison. Confirm that the restored application actually opens its records and use a baseline you trust.
 
-Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
-
-The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
-
-Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
-
----
-
+Open `web/index.html` to try the standalone browser tool. Run `node --test web/test.cjs` to exercise its data model.
 
 Three independent checks for an endpoint, a restored directory and an AWS network plan. Use the fixtures first. No AWS deployment or account is needed.
 

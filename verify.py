@@ -1,6 +1,6 @@
 """Compare a restored directory with a trusted, separately stored file manifest."""
 
-import argparse, hashlib, json
+import argparse, hashlib, json, re
 from pathlib import Path
 
 
@@ -51,6 +51,12 @@ def check(mode, root, manifest):
     original = json.loads(manifest.read_text(encoding="utf8"))
     if not isinstance(original, dict) or not original:
         raise ValueError("Invalid manifest")
+    for name, digest in original.items():
+        if any(part in ("", ".", "..") for part in name.split("/")):
+            raise ValueError("Expected relative file paths")
+        if not isinstance(digest, str) or not re.fullmatch("[a-fA-F0-9]{64}", digest):
+            raise ValueError("Invalid SHA-256 digest")
+        original[name] = digest.lower()
     return compare(original, data)
 
 

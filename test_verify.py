@@ -35,3 +35,13 @@ class Restore(unittest.TestCase):
         (self.root / "link").symlink_to(self.m)
         with self.assertRaises(ValueError):
             check("verify", self.root, self.m)
+
+    def test_browser_manifest(self):
+        import hashlib, json
+        digest = hashlib.sha256(b"original").hexdigest().upper()
+        self.m.write_text(json.dumps({"a":digest, "b":digest}))
+        self.assertFalse(any(check("verify", self.root, self.m).values()))
+        for invalid in [{"a":"short"},{"../a":digest}]:
+            self.m.write_text(json.dumps(invalid))
+            with self.assertRaises(ValueError):
+                check("verify", self.root, self.m)
