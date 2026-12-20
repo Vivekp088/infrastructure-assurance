@@ -1,6 +1,14 @@
 # Infrastructure assurance
 
-[Run Restore Check](https://vivekp088.github.io/apps/assurance/) · [Python verifier](verify.py)
+## Repository layout
+
+- `assurance/` — Python implementation.
+- `tests/` — Python regression tests.
+- `web/` — existing browser experience.
+- Root Python launchers preserve the documented CLI commands.
+
+
+[Run Restore Check](https://vivekp088.github.io/apps/assurance/) · [Python verifier](assurance/restore.py)
 
 A folder can have the right file count while containing the wrong files. This exercise compares relative paths and SHA-256 digests, then separates changed files from missing and unexpected ones.
 

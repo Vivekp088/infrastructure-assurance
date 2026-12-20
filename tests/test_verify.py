@@ -1,5 +1,5 @@
 import tempfile, unittest
-from verify import Path, check
+from assurance.restore import Path, check
 
 
 class Restore(unittest.TestCase):
