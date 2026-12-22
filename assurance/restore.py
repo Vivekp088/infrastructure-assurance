@@ -4,6 +4,25 @@ import argparse, hashlib, json, re
 from pathlib import Path
 
 
+def validate_path(name):
+    if (
+        name != name.strip()
+        or re.search(r"^[A-Za-z]:|[\\\x00-\x1f]", name)
+        or any(part in ("", ".", "..") for part in name.split("/"))
+    ):
+        raise ValueError("Expected relative file paths with forward slashes")
+
+
+def manifest_entries(pairs):
+    entries = {}
+    for name, digest in pairs:
+        validate_path(name)
+        if name in entries:
+            raise ValueError("Duplicate manifest path")
+        entries[name] = digest
+    return entries
+
+
 def scan(root):
     root = Path(root)
     if root.is_symlink() or not root.is_dir():
@@ -17,8 +36,10 @@ def scan(root):
             if p.is_dir():
                 visit(p)
             elif p.is_file():
+                name = p.relative_to(root).as_posix()
+                validate_path(name)
                 with p.open("rb") as f:
-                    result[p.relative_to(root).as_posix()] = hashlib.file_digest(
+                    result[name] = hashlib.file_digest(
                         f, "sha256"
                     ).hexdigest()
             else:
@@ -48,12 +69,12 @@ def check(mode, root, manifest):
         with manifest.open("x", encoding="utf8") as f:
             json.dump(data, f, indent=2)
         return {}
-    original = json.loads(manifest.read_text(encoding="utf8"))
+    original = json.loads(
+        manifest.read_text(encoding="utf8"), object_pairs_hook=manifest_entries
+    )
     if not isinstance(original, dict) or not original:
         raise ValueError("Invalid manifest")
     for name, digest in original.items():
-        if any(part in ("", ".", "..") for part in name.split("/")):
-            raise ValueError("Expected relative file paths")
         if not isinstance(digest, str) or not re.fullmatch("[a-fA-F0-9]{64}", digest):
             raise ValueError("Invalid SHA-256 digest")
         original[name] = digest.lower()

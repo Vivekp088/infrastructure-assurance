@@ -15,7 +15,7 @@ A folder can have the right file count while containing the wrong files. This ex
 ## Try a recovery drill
 
 1. Open practice data. The two sets have three files each, with only one match. Filter each exception type.
-2. Clear the fictional workspace. Save a JSON backup from [Sample Tracking](https://vivekp088.github.io/apps/samples/). Select it under Original files. Download the trusted baseline and keep it separate.
+2. Clear the practice workspace. Save a JSON backup from [Sample Tracking](https://vivekp088.github.io/apps/samples/). Select it under Original files. Download the trusted baseline and keep it separate.
 3. Select the recovered file with the same name. Repeat with a modified throwaway copy. Export the comparison CSV. Use folder actions when paths are nested.
 4. The browser accepts a JSON manifest from verify.py and can save one for Python. Names are case sensitive. Each picker replaces one side. Use up to 4,000 files, 32 MiB each and 256 MiB total per selection. Clear history when switching exercises. The browser stores paths and hashes locally.
 
@@ -37,7 +37,7 @@ python verify.py verify restored baseline.json
 python -m unittest -v
 ```
 
-Supply two local, quiescent directories. Keep the JSON outside both and protect it separately. The baseline refuses to overwrite files. The verifier hashes streams by relative path, rejects links and reports missing, added and changed files independently. Exit 0 means match, 1 indicates drift and 2 indicates an input error. Tests build temporary directories, modify files and check each category. This checks file contents only. Permissions, empty directories, signatures and application recovery need separate checks.
+Supply two local, quiescent directories. Keep the JSON outside both and protect it separately. The baseline refuses to overwrite files. The verifier hashes streams by relative path, rejects links and reports missing, added and changed files independently. Exit 0 means match, 1 indicates drift and 2 indicates an input error. Use forward slashes for portable relative paths. Duplicate keys, drive prefixes, backslashes and dot segments are rejected before comparison. Tests build temporary directories, modify files and check each category. This checks file contents only. Permissions, empty directories, signatures and application recovery need separate checks.
 
 ## Network plan · Terraform 1.10
 
