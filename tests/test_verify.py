@@ -16,6 +16,22 @@ class Restore(unittest.TestCase):
     def test_clean(self):
         self.assertFalse(any(check("verify", self.root, self.m).values()))
 
+    def test_ambiguous_manifest(self):
+        import json
+        digest = json.loads(self.m.read_text())["a"]
+        self.m.write_text('{"a":"' + "0" * 64 + '","\\u0061":"' + digest + '"}')
+        with self.assertRaisesRegex(ValueError, "Duplicate manifest path"):
+            check("verify", self.root, self.m)
+        for name in ("C:/logs/a", "dir\\a", "../a", "dir//a", "/a", "./a", "a\x00b"):
+            with self.subTest(name=name):
+                self.m.write_text(json.dumps({name: digest}))
+                with self.assertRaisesRegex(ValueError, "relative"):
+                    check("verify", self.root, self.m)
+
+    def test_empty_directory_is_outside_file_comparison(self):
+        (self.root / "empty").mkdir()
+        self.assertFalse(any(check("verify", self.root, self.m).values()))
+
     def test_diff(self):
         (self.root / "a").unlink()
         (self.root / "b").write_text("edit")
