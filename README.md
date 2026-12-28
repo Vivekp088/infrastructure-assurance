@@ -1,5 +1,7 @@
 # Infrastructure assurance
 
+[**Illustrated case study**](docs/case-study/README.md) · [Open demo](https://vivekp088.github.io/apps/assurance/)
+
 ## Repository layout
 
 - `assurance/` — Python implementation.
